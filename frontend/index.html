@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>K-means Image Compressor</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="Image compression workspace">
+        <aside class="control-panel">
+          <div>
+            <p class="eyebrow">K-means compressor</p>
+            <h1>Reduce image colors</h1>
+          </div>
+
+          <form id="compress-form" class="controls">
+            <label class="file-drop" for="image-input">
+              <input id="image-input" name="image" type="file" accept="image/*" required />
+              <span class="file-drop-title">Choose image</span>
+              <span id="file-name" class="file-name">No file selected</span>
+            </label>
+
+            <label class="field">
+              <span>Colors</span>
+              <select id="k-select" name="k">
+                <option value="8">8</option>
+                <option value="16" selected>16</option>
+                <option value="32">32</option>
+                <option value="64">64</option>
+                <option value="128">128</option>
+                <option value="256">256</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Iterations</span>
+              <input id="iters-input" name="max_iters" type="number" min="1" max="50" value="10" />
+            </label>
+
+            <label class="field">
+              <span>Max side</span>
+              <select id="max-side-select" name="max_side">
+                <option value="256">256 px</option>
+                <option value="512" selected>512 px</option>
+                <option value="768">768 px</option>
+                <option value="1024">1024 px</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Output</span>
+              <select id="format-select" name="output_format">
+                <option value="png" selected>PNG palette</option>
+                <option value="webp">WebP</option>
+              </select>
+            </label>
+
+            <button id="compress-button" class="primary-button" type="submit">Compress</button>
+          </form>
+
+          <dl class="stats">
+            <div>
+              <dt>Original</dt>
+              <dd id="original-size">-</dd>
+            </div>
+            <div>
+              <dt>Compressed</dt>
+              <dd id="compressed-size">-</dd>
+            </div>
+            <div>
+              <dt>Ratio</dt>
+              <dd id="ratio">-</dd>
+            </div>
+          </dl>
+
+          <a id="download-link" class="secondary-button disabled" href="#" download>Download</a>
+          <p id="status" class="status" role="status"></p>
+        </aside>
+
+        <section class="preview-grid">
+          <figure class="preview-frame">
+            <figcaption>Original</figcaption>
+            <div class="image-stage">
+              <img id="original-preview" alt="Original upload preview" />
+              <span class="empty-state">Waiting for upload</span>
+            </div>
+          </figure>
+
+          <figure class="preview-frame">
+            <figcaption>Compressed</figcaption>
+            <div class="image-stage">
+              <img id="compressed-preview" alt="Compressed result preview" />
+              <span class="empty-state">Waiting for output</span>
+            </div>
+          </figure>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

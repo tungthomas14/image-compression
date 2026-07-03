@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+model/.venv/
+
+# Local environment files
+.env
+.env.*
+
+# macOS
+.DS_Store
+
+# Generated images and local outputs
+model/compressed_result.png
+kmeans-compressed.*
+compressed_result.*
+
+# Test/cache tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editor/project metadata
+.vscode/
+.idea/
