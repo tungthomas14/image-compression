@@ -1,6 +1,12 @@
 # K-means Image Compressor
 
-Small full-stack demo for compressing uploaded images with K-means color quantization.
+Small full-stack demo for compressing uploaded images with K-means algorithm.
+
+## Live Demo
+
+Try it here: https://image-compression-uw29.onrender.com
+
+The demo runs on Render Free, so the first request can take a little while if the service is waking up.
 
 ## Run
 
@@ -22,21 +28,6 @@ Or install dependencies in a fresh environment:
 pip install -r requirements.txt
 python backend/server.py
 ```
-
-## Deploy on Render
-
-1. Push this repository to GitHub.
-2. Open Render and create a new Web Service from the GitHub repository.
-3. Use these settings:
-
-```text
-Runtime: Python
-Build Command: pip install -r requirements.txt
-Start Command: python backend/server.py
-Plan: Free
-```
-
-You can also use the included `render.yaml` as a Render Blueprint.
 
 ## Notes
 
